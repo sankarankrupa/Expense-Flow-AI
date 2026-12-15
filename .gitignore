@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.coverage
+leave.db
+node_modules/
+dist/
+coverage/
+.venv/
