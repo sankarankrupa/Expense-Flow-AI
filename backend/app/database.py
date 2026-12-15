@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.pool import StaticPool
 
-DATABASE_URL = "sqlite:///./leave.db"
+DATABASE_URL = "sqlite:///./expense.db"
 
 
 class Base(DeclarativeBase):
