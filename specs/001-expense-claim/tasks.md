@@ -1,5 +1,11 @@
 # Tasks
 
+## v3 delta
+- Scaffold frontend per plan.md.
+- Implement api.js, format.js, components and App per ui-spec.md.
+- Generate Vitest tests for UI-1 to UI-5 and for api.js and format.js.
+- Enforce 85 percent line coverage in the vitest config.
+
 ## v2 delta
 - Add errors DUPLICATE_CLAIM, EXPENSE_TOO_OLD, MONTHLY_LIMIT_EXCEEDED.
 - Add WITHDRAWN status, `withdraw_claim`, `DELETE /api/claims/{id}`.

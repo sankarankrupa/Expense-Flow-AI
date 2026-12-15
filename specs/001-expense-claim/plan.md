@@ -2,6 +2,19 @@
 
 Spec version: v2. Scope: backend only in this iteration.
 
+## v3 notes: frontend
+```
+frontend/
+  package.json, vite.config.js (proxy /api, vitest config with 85% line threshold)
+  index.html
+  src/
+    main.jsx, App.jsx, api.js, format.js, styles.css
+    components/ SpendingCards.jsx, ClaimForm.jsx, MyClaims.jsx, TeamClaims.jsx, StatusBadge.jsx
+    test/ setup.js, *.test.jsx
+```
+- `App` owns state and calls `api`. Components receive data and callbacks as props.
+- Tests mock `src/api.js` for component tests and mock `fetch` for `api.js` tests.
+
 ## v2 notes
 - `create_claim` applies the checks in the order given by BR-14.
 - Monthly usage is a SUM query over SUBMITTED and APPROVED claims of one employee and category with `expense_date` in `[first of month, first of next month)`.

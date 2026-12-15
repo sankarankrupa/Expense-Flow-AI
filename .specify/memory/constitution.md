@@ -1,6 +1,6 @@
 # Expense Claim Constitution
 
-Version: 1.0
+Version: 1.1 (v3: frontend coverage gate set in vitest config)
 
 ## Principles
 
