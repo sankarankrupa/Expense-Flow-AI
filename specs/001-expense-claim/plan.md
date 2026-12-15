@@ -1,6 +1,13 @@
 # Implementation Plan
 
-Spec version: v1. Scope: backend only in this iteration.
+Spec version: v2. Scope: backend only in this iteration.
+
+## v2 notes
+- `create_claim` applies the checks in the order given by BR-14.
+- Monthly usage is a SUM query over SUBMITTED and APPROVED claims of one employee and category with `expense_date` in `[first of month, first of next month)`.
+- Duplicate check is an EXISTS style query on employee, category, expense date and amount for SUBMITTED and APPROVED claims.
+- New service `spending_summary` and `parse_month`. New schema `SpendingOut`.
+- `DELETE /api/claims/{id}` calls `withdraw_claim` and sets status WITHDRAWN.
 
 ## Stack
 Python 3.13, FastAPI, SQLAlchemy 2, Pydantic v2, SQLite, pytest, pytest-cov, httpx.

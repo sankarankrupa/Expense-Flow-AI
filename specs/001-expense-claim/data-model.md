@@ -28,7 +28,7 @@ Database: SQLite, file `expense.db` (tests use in-memory). Money columns hold in
 | amount | integer | minor units, > 0 |
 | expense_date | date | not null |
 | description | text | 1 to 200 chars |
-| status | text | `SUBMITTED`, `APPROVED`, `REJECTED` |
+| status | text | `SUBMITTED`, `APPROVED`, `REJECTED`, `WITHDRAWN` (WITHDRAWN added in v2) |
 | manager_comment | text | nullable |
 | created_at | datetime | UTC |
 | decided_at | datetime | nullable |

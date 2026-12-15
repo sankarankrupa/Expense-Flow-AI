@@ -1,6 +1,6 @@
 # Feature Spec: Expense Claim
 
-Spec version: v1
+Spec version: v2
 
 ## Summary
 
@@ -30,6 +30,11 @@ Created on first start when the database is empty. Currency is INR.
 
 The monthly limit is stored from v1 but only enforced from v2.
 
+## Functional scope
+
+- FR-6 (v2) Spending summary: for an employee and a month, show per category how much is used against the monthly limit.
+- FR-7 (v2) The claimant withdraws their own SUBMITTED claim. The claim is kept with status WITHDRAWN.
+
 ## Functional scope (v1)
 
 - FR-1 Submit a claim with category, amount, expense date and description.
@@ -37,6 +42,15 @@ The monthly limit is stored from v1 but only enforced from v2.
 - FR-3 Manager approves a submitted claim.
 - FR-4 Manager rejects a submitted claim and must give a comment.
 - FR-5 List employees and categories (needed by the UI).
+
+## Business rules added in v2
+
+- BR-9 Monthly limit: the sum of the employee's SUBMITTED and APPROVED claims in the same category whose expense date falls in the same calendar month as the new claim, plus the new amount, must not exceed the category monthly limit. Violation is 422 `MONTHLY_LIMIT_EXCEEDED`. A total exactly equal to the limit is allowed.
+- BR-10 Receipt window: expense date must not be more than 30 days before today. A date exactly 30 days before today is allowed. Violation is 422 `EXPENSE_TOO_OLD`.
+- BR-11 Duplicate detection: a claim is a duplicate when the same employee already has a SUBMITTED or APPROVED claim with the same category, expense date and amount. Violation is 409 `DUPLICATE_CLAIM`.
+- BR-12 Only the claimant may withdraw, and only while SUBMITTED.
+- BR-13 REJECTED and WITHDRAWN claims never count towards the monthly limit and never count as duplicates.
+- BR-14 Validation order on submit: category exists, future date, too old, per-claim limit, duplicate, monthly limit.
 
 ## Business rules (v1)
 
@@ -64,6 +78,22 @@ The monthly limit is stored from v1 but only enforced from v2.
 - AC-11 Given an employee who is not the manager of the claimant, when they approve or reject, then the response is 403 with code `FORBIDDEN`.
 - AC-12 Given an unknown claim id or category id, then the response is 404 with code `NOT_FOUND`.
 - AC-13 Given a missing or unknown `X-Employee-Id` header on a write call, then the response is 401 with code `UNAUTHENTICATED`.
+
+## Acceptance criteria added in v2
+
+- AC-14 Given an employee with 5000.00 and 5000.00 SUBMITTED in SUPPLIES in December 2026, when they submit any further SUPPLIES claim dated in December 2026, then the response is 422 with code `MONTHLY_LIMIT_EXCEEDED`.
+- AC-15 Given 5000.00 SUBMITTED in SUPPLIES in a month, when the employee submits 5000.00 more on a different date in that month, then it is accepted (total equals the limit).
+- AC-16 Given a REJECTED or WITHDRAWN claim, when the employee submits claims that would exceed the limit only if it were counted, then they are accepted.
+- AC-17 Given claims in another month or by another employee, when the employee submits, then those claims are not counted.
+- AC-18 Given an expense date 31 days before today, then the response is 422 with code `EXPENSE_TOO_OLD`. Given exactly 30 days before today, then it is accepted.
+- AC-19 Given an existing SUBMITTED or APPROVED claim with the same category, date and amount, when the same employee submits it again, then the response is 409 with code `DUPLICATE_CLAIM`.
+- AC-20 Given the same fields but a different amount, a different date, or an original that is REJECTED or WITHDRAWN, then the new claim is accepted.
+- AC-21 Given an employee, when `GET /api/employees/{id}/spending` is called, then one row per category is returned with `used`, `monthlyLimit`, `remaining` and `perClaimLimit`, for the current month by default or for `?month=YYYY-MM`.
+- AC-22 Given an unknown employee, the spending call returns 404. Given a malformed month, it returns 422 `VALIDATION_ERROR`.
+- AC-23 Given a SUBMITTED claim, when its claimant calls DELETE, then the response is 204 and the status becomes WITHDRAWN.
+- AC-24 Given a claim that is not SUBMITTED, when its claimant calls DELETE, then the response is 409 with code `INVALID_STATE`.
+- AC-25 Given someone who is not the claimant, when they call DELETE, then the response is 403 with code `FORBIDDEN`.
+- AC-26 Given a WITHDRAWN claim, when a manager approves or rejects it, then the response is 409 with code `INVALID_STATE`.
 
 ## Out of scope
 

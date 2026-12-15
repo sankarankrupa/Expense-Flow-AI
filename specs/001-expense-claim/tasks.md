@@ -1,4 +1,13 @@
-# Tasks (v1)
+# Tasks
+
+## v2 delta
+- Add errors DUPLICATE_CLAIM, EXPENSE_TOO_OLD, MONTHLY_LIMIT_EXCEEDED.
+- Add WITHDRAWN status, `withdraw_claim`, `DELETE /api/claims/{id}`.
+- Add monthly usage, duplicate and receipt-window checks in the order of BR-14.
+- Add spending summary service and endpoint.
+- Extend tests for AC-14 to AC-26.
+
+## v1 tasks
 
 1. Scaffold backend with requirements and pytest config (coverage gate 85).
 2. Models, database, seed (employees, categories).
