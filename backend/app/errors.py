@@ -42,6 +42,21 @@ class OverClaimLimit(DomainError):
     code = "OVER_CLAIM_LIMIT"
 
 
+class ExpenseTooOld(DomainError):
+    status_code = 422
+    code = "EXPENSE_TOO_OLD"
+
+
+class MonthlyLimitExceeded(DomainError):
+    status_code = 422
+    code = "MONTHLY_LIMIT_EXCEEDED"
+
+
+class DuplicateClaim(DomainError):
+    status_code = 409
+    code = "DUPLICATE_CLAIM"
+
+
 class CommentRequired(DomainError):
     status_code = 422
     code = "COMMENT_REQUIRED"

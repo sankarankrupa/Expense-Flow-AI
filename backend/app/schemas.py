@@ -26,6 +26,16 @@ class CategoryOut(CamelModel):
     monthly_limit: float
 
 
+class SpendingOut(CamelModel):
+    category_id: int
+    code: str
+    name: str
+    used: float
+    monthly_limit: float
+    remaining: float
+    per_claim_limit: float
+
+
 class ClaimCreate(CamelModel):
     category_id: int
     amount: Decimal = Field(gt=0, max_digits=9, decimal_places=2)

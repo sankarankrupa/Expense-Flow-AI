@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header
+from fastapi import APIRouter, Depends, Header, Response
 from sqlalchemy.orm import Session
 
 from . import clock, errors, schemas, services
@@ -69,6 +69,32 @@ def categories(db: Db):
     ]
 
 
+@router.get(
+    "/employees/{employee_id}/spending",
+    response_model=list[schemas.SpendingOut],
+    response_model_by_alias=True,
+)
+def spending(
+    employee_id: int,
+    db: Db,
+    today: Annotated[date, Depends(clock.today)],
+    month: str | None = None,
+):
+    month_start = services.parse_month(month, today)
+    return [
+        schemas.SpendingOut(
+            category_id=r["category_id"],
+            code=r["code"],
+            name=r["name"],
+            used=to_major(r["used"]),
+            monthly_limit=to_major(r["monthly_limit"]),
+            remaining=to_major(r["remaining"]),
+            per_claim_limit=to_major(r["per_claim_limit"]),
+        )
+        for r in services.spending_summary(db, employee_id, month_start)
+    ]
+
+
 @router.post("/claims", response_model=schemas.ClaimOut, status_code=201, response_model_by_alias=True)
 def create_claim(
     body: schemas.ClaimCreate,
@@ -86,6 +112,12 @@ def create_claim(
         today,
     )
     return to_claim_out(claim)
+
+
+@router.delete("/claims/{claim_id}", status_code=204)
+def withdraw(claim_id: int, db: Db, actor: Actor):
+    services.withdraw_claim(db, actor, claim_id)
+    return Response(status_code=204)
 
 
 @router.get("/claims", response_model=list[schemas.ClaimOut], response_model_by_alias=True)
