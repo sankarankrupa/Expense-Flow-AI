@@ -8,7 +8,15 @@ function Row({ claim, onApprove, onReject }) {
   const [comment, setComment] = useState('')
   return (
     <tr>
-      <td>{claim.employeeName}</td>
+      <td className="who">
+        <span className="avatar" aria-hidden="true">
+          {claim.employeeName
+            .split(' ')
+            .map((w) => w[0])
+            .join('')}
+        </span>
+        {claim.employeeName}
+      </td>
       <td>{claim.categoryName}</td>
       <td>{claim.expenseDate}</td>
       <td className="num">{formatMoney(claim.amount)}</td>
@@ -53,6 +61,7 @@ export default function TeamClaims({ claims, statusFilter, onFilterChange, onApp
       {claims.length === 0 ? (
         <p className="muted">No claims</p>
       ) : (
+        <div className="table-wrap">
         <table>
           <thead>
             <tr>
@@ -71,6 +80,7 @@ export default function TeamClaims({ claims, statusFilter, onFilterChange, onApp
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   )

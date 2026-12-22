@@ -8,6 +8,7 @@ export default function MyClaims({ claims, onWithdraw }) {
       {claims.length === 0 ? (
         <p className="muted">No claims yet</p>
       ) : (
+        <div className="table-wrap">
         <table>
           <thead>
             <tr>
@@ -40,6 +41,7 @@ export default function MyClaims({ claims, onWithdraw }) {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   )

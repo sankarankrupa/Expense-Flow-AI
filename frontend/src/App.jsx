@@ -3,6 +3,7 @@ import { api } from './api.js'
 import { currentMonth } from './format.js'
 import ClaimForm from './components/ClaimForm.jsx'
 import MyClaims from './components/MyClaims.jsx'
+import SummaryTiles from './components/SummaryTiles.jsx'
 import SpendingCards from './components/SpendingCards.jsx'
 import TeamClaims from './components/TeamClaims.jsx'
 
@@ -89,7 +90,10 @@ export default function App() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <h1>Expense Claims</h1>
+          <div>
+            <h1>Expense Claims</h1>
+            <p className="tagline">Submit, track and approve expenses in one place</p>
+          </div>
           <label className="inline light">
             Acting as
             <select value={actingId ?? ''} onChange={(e) => setActingId(Number(e.target.value))}>
@@ -108,6 +112,7 @@ export default function App() {
             {error}
           </p>
         )}
+        <SummaryTiles spending={spending} claims={myClaims} />
         <SpendingCards spending={spending} month={month} onMonthChange={setMonth} />
         <ClaimForm categories={categories} onSubmit={handleSubmit} />
         <MyClaims claims={myClaims} onWithdraw={(id) => run(() => api.withdrawClaim(actingId, id))} />

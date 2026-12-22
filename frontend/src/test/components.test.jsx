@@ -6,6 +6,7 @@ import MyClaims from '../components/MyClaims.jsx'
 import SpendingCards from '../components/SpendingCards.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import TeamClaims from '../components/TeamClaims.jsx'
+import SummaryTiles from '../components/SummaryTiles.jsx'
 
 const categories = [
   { id: 1, code: 'TRAVEL', name: 'Travel', perClaimLimit: 20000, monthlyLimit: 50000 },
@@ -227,5 +228,34 @@ describe('TeamClaims (UI-4)', () => {
     )
     await user.selectOptions(screen.getByLabelText('Status'), 'All')
     await waitFor(() => expect(onFilterChange).toHaveBeenCalledWith('All'))
+  })
+})
+
+describe('SummaryTiles (UI-7)', () => {
+  it('totals spending and counts claims by status', () => {
+    render(
+      <SummaryTiles
+        spending={[row('A', 'Alpha', 1000.1), row('B', 'Beta', 2000.2)]}
+        claims={[claim({ id: 1 }), claim({ id: 2, status: 'APPROVED' }), claim({ id: 3, status: 'APPROVED' })]}
+      />,
+    )
+    expect(screen.getByTestId('tile-spent')).toHaveTextContent('₹3,000.30')
+    expect(screen.getByTestId('tile-left')).toHaveTextContent('₹16,999.70')
+    expect(screen.getByTestId('tile-pending')).toHaveTextContent('1')
+    expect(screen.getByTestId('tile-approved')).toHaveTextContent('2')
+  })
+
+  it('shows zeroes when there is no data', () => {
+    render(<SummaryTiles spending={[]} claims={[]} />)
+    expect(screen.getByTestId('tile-spent')).toHaveTextContent('₹0.00')
+    expect(screen.getByTestId('tile-pending')).toHaveTextContent('0')
+  })
+})
+
+describe('Category identity (UI-8)', () => {
+  it('colours the card and shows the amount left', () => {
+    render(<SpendingCards spending={[row('MEALS', 'Meals', 2500)]} month="2026-12" onMonthChange={() => {}} />)
+    expect(screen.getByTestId('spending-MEALS')).toHaveClass('cat-meals')
+    expect(screen.getByText('₹7,500.00 left')).toBeInTheDocument()
   })
 })

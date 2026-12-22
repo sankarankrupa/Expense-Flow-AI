@@ -14,3 +14,8 @@ Run `git log --oneline --decorate` to see the trail. `git diff spec-v1 spec-v2 -
 - All three iterations passed the 85% coverage gate on the first run, so no iteration was needed to fix coverage. If your run lands below 85%, add a spec line to the constitution such as "every service function has tests for success, validation failure and not-found paths", regenerate, and record it as a new row.
 - The v2 regeneration was applied as targeted edits to the existing generated files, driven by the spec diff, not by rebuilding the whole backend from scratch.
 - Live smoke test against the running API: submit, duplicate rejection (409), over-limit rejection (422), reject without comment (422), approval, and spending summary showing used 1250.50 and remaining 8749.50.
+| **v4** `spec-v4` → `gen-v4` | Added UI-6 to UI-9 to `ui-spec.md` (hero header, summary tiles, category colours and icons, polish), plus plan and task notes. Backend spec unchanged. | `SummaryTiles.jsx`, new stylesheet, updated header, spending cards and tables, 3 new frontend tests, CI workflow, run scripts. | Built and checked in Chromium against a stand-in API. **Test suites not run for this iteration** (packages unavailable in the generating session). |
+
+### v4 notes
+- A first v4 build wrapped dates, action buttons and the phone-width total. It was corrected under UI-9 before this commit.
+- After running `pytest` and `npm test`, replace the v4 result cell with the pass counts and coverage you see.

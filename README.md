@@ -1,5 +1,7 @@
 # Expense Claim: Spec-Driven Development demo
 
+**Start with `GUIDE.html`** (open it in a browser). On Windows, `run.bat` starts both servers.
+
 Feature: employees submit expense claims against a category, a manager approves or rejects, and spending limits are enforced per category (per claim and per month).
 Stack: React 18 + Vite, FastAPI, SQLAlchemy, SQLite. Spec layout follows GitHub Spec-Kit.
 
@@ -42,9 +44,9 @@ cd frontend && npm test               # vitest with an 85% line threshold
 
 ## Changing behaviour (the SPEC-first workflow)
 1. Edit the spec files only. Add or change a rule and its acceptance criteria.
-2. Regenerate: in your agent, run `/speckit.plan`, `/speckit.tasks`, `/speckit.analyze`, `/speckit.implement` (names vary by Spec-Kit version).
+2. Regenerate: in your agent, run `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement` (older versions write them as `/speckit.plan` and so on).
 3. Run both test suites.
 4. Add a row to `SPEC_CHANGELOG.md` and commit the spec change and the regeneration as separate commits.
 
 ## How this repo was produced
-The spec files are laid out the way Spec-Kit expects, and the code was generated from them by Claude in a single session, in three iterations (see the changelog and git tags). The Spec-Kit CLI itself was not run here. Before you present this, re-run the workflow once in your own Spec-Kit or Kiro setup (`specify init`, then the slash commands above, pointing at these spec files) so you can show the tool producing the code live.
+The spec files are laid out the way Spec-Kit expects, and the code was generated from them by Claude in a single session, in four iterations (see the changelog and git tags). The Spec-Kit CLI itself was not run here. Before you present this, re-run the workflow once in your own Spec-Kit or Kiro setup (`specify init`, then the slash commands above, pointing at these spec files) so you can show the tool producing the code live.

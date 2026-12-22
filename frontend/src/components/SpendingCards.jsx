@@ -1,5 +1,7 @@
 import { formatMoney, usagePercent, usageState } from '../format.js'
 
+const ICONS = { TRAVEL: '✈️', MEALS: '🍽️', ACCOMMODATION: '🏨', SUPPLIES: '📎' }
+
 export default function SpendingCards({ spending, month, onMonthChange }) {
   return (
     <section aria-label="Spending">
@@ -14,8 +16,13 @@ export default function SpendingCards({ spending, month, onMonthChange }) {
         {spending.map((s) => {
           const pct = usagePercent(s.used, s.monthlyLimit)
           return (
-            <div key={s.categoryId} className="card" data-testid={`spending-${s.code}`}>
-              <div className="card-title">{s.name}</div>
+            <div key={s.categoryId} className={`card cat-${s.code.toLowerCase()}`} data-testid={`spending-${s.code}`}>
+              <div className="card-title">
+                <span className="card-icon" aria-hidden="true">
+                  {ICONS[s.code] || '🧾'}
+                </span>
+                {s.name}
+              </div>
               <div className="card-value">
                 {formatMoney(s.used)} of {formatMoney(s.monthlyLimit)} used
               </div>
@@ -29,6 +36,7 @@ export default function SpendingCards({ spending, month, onMonthChange }) {
               >
                 <div className="bar-fill" style={{ width: `${pct}%` }} />
               </div>
+              <div className="card-left">{formatMoney(s.remaining)} left</div>
               <div className="card-note">Per claim max {formatMoney(s.perClaimLimit)}</div>
             </div>
           )
