@@ -44,3 +44,17 @@ One page with these regions.
 - Components never call `fetch`. All calls go through `src/api.js`.
 - `src/api.js` throws an `Error` with the server `error.message` and a `code` property for non-2xx responses, and handles 204 with no body.
 - `src/format.js` holds `formatMoney` and `currentMonth`.
+
+## Visual design and dashboard (added in v4)
+
+Backend behaviour and the REST contract are unchanged. All text, labels, roles and class names required by UI-1 to UI-5 stay the same. No new runtime dependencies.
+
+- UI-6 **Hero header.** A gradient header (indigo, violet, pink) holds the title, the line "Submit, track and approve expenses in one place" and the **Acting as** select.
+- UI-7 **Summary tiles.** A region named "Summary" shows four coloured tiles for the selected employee and month:
+  - "Spent": sum of `used` over all categories.
+  - "Budget left": sum of `remaining` over all categories.
+  - "Awaiting approval": number of the employee's claims with status SUBMITTED.
+  - "Approved claims": number of the employee's claims with status APPROVED.
+  The two counts cover all of the employee's claims, whatever the month.
+- UI-8 **Category identity.** Each category has its own colour and a decorative icon (hidden from assistive technology) on its spending card: TRAVEL blue, MEALS orange, ACCOMMODATION violet, SUPPLIES teal. Each card also shows "₹remaining left". The progress bar keeps the ok, warn and full colours.
+- UI-9 **Polish.** White rounded panels, coloured status badges with a dot, tinted table headers, an initials avatar beside each employee name in Team claims, visible keyboard focus, motion only when the user has not asked for reduced motion, and no sideways page scroll at 390px width (wide tables scroll inside their panel).

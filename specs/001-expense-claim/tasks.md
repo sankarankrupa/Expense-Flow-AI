@@ -22,3 +22,8 @@
 5. Services: create, list, get, approve, reject.
 6. Routers.
 7. Tests: money, services, API, error paths, seed.
+
+## v4 delta
+- Generate SummaryTiles (UI-7) with tests.
+- Apply UI-6, UI-8 and UI-9 to the header, spending cards, tables and styles.
+- Add the test workflow and run scripts.

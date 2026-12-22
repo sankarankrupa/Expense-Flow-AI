@@ -1,6 +1,6 @@
 # Feature Spec: Expense Claim
 
-Spec version: v3 (v3 adds the UI, see `ui-spec.md`. Backend behaviour is unchanged from v2.)
+Spec version: v4 (v4 adds the visual design and summary tiles, see `ui-spec.md`. Backend behaviour is unchanged from v2.)
 
 ## Summary
 

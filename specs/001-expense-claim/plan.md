@@ -49,3 +49,9 @@ backend/
 - Request `amount` is a `Decimal` with 2 decimal places. Services receive integer minor units.
 - Responses convert minor units to a number in rupees.
 - Acting employee comes from `X-Employee-Id` through a dependency.
+
+## v4 notes: visual design
+- New component `components/SummaryTiles.jsx` with props `spending` and `claims`.
+- Styling stays in `styles.css`. Tables are wrapped in a `.table-wrap` element.
+- `.github/workflows/tests.yml` runs both test suites on every push.
+- `run.bat` and `run.sh` start both servers.
