@@ -1,5 +1,14 @@
 # Expense Claim: Spec-Driven Development demo
 
+# cd "C:\Users\krupasankaran.mr\OneDrive - Sonata Software Limited\2026\expense-claim\backend"
+# .\.venv\Scripts\Activate.ps1
+# uvicorn app.main:app --reload --port 8000
+
+# cd "C:\Users\krupasankaran.mr\OneDrive - Sonata Software Limited\2026\expense-claim\frontend"
+# npm run dev
+
+
+
 **Start with `GUIDE.html`** (open it in a browser). On Windows, `run.bat` starts both servers.
 
 Feature: employees submit expense claims against a category, a manager approves or rejects, and spending limits are enforced per category (per claim and per month).
