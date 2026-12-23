@@ -17,7 +17,6 @@ Stack: React 18 + Vite, FastAPI, SQLAlchemy, SQLite. Spec layout follows GitHub 
 | `specs/001-expense-claim/contracts/rest-api.md` | REST contract and error codes |
 | `specs/001-expense-claim/tasks.md` | Task breakdown per iteration |
 | `SPEC_CHANGELOG.md` | Iteration log with test counts and coverage |
-| `backend/`, `frontend/` | **Generated** code. Do not edit by hand. |
 
 ## Run it
 
